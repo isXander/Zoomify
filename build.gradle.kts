@@ -175,6 +175,8 @@ manifests {
         entrypoint("modmenu", "dev.isxander.zoomify.fabric.integrations.ModMenuIntegration", "kotlin")
         entrypoint("client", "dev.isxander.zoomify.fabric.ZoomifyBootstrap", "kotlin")
         dependency("fabricloader", REQUIRED, "[0.19,)")
+        // Zoomify only supports Controlify's v4 API. The trailing `-` lets v4 pre-releases through.
+        dependency("controlify", BREAKS, "(,4.0.0-)")
     }
 
     neoForgeModsToml(sourceSets.neoforge.get()) {
@@ -182,6 +184,9 @@ manifests {
 
         modLoader = "klf"
         loaderVersion = "[1,)"
+
+        // Zoomify only supports Controlify's v4 API, including pre-releases.
+        dependency("controlify", OPTIONAL, "[4.0.0-alpha,)", CLIENT)
     }
 }
 
