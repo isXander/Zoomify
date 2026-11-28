@@ -78,6 +78,7 @@
   "zoomify.gui.formatter.instant": "Сразу",
   "zoomify.gui.formatter.seconds": "%s сек.",
   "zoomify.transition.instant": "Сразу",
+  "zoomify.transition.linear": "Линейная",
   "zoomify.transition.ease_in_sine": "Ease In Sine",
   "zoomify.transition.ease_out_sine": "Ease Out Sine",
   "zoomify.transition.ease_in_out_sine": "Ease In Out Sine",
