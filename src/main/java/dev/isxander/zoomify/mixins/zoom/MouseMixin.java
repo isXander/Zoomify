@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MouseHandler.class)
@@ -54,17 +55,9 @@ public class MouseMixin {
 				|| (Zoomify.INSTANCE.getZooming() && ZoomifySettings.Companion.getCinematicCamera().get() > 0);
 	}
 
-	@ModifyExpressionValue(
-		method = "turnPlayer",
-		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/client/OptionInstance;get()Ljava/lang/Object;",
-			ordinal = 0
-		)
-	)
-	private Object applyRelativeSensitivity(Object genericValue) {
-		double value = (Double) genericValue;
-		return value / Mth.lerp(
+	@ModifyVariable(method = "turnPlayer", at = @At("STORE"), name = "sensitivityMod")
+	private double applyRelativeSensitivity(double sensitivityMod) {
+		return sensitivityMod / Mth.lerp(
 				ZoomifySettings.Companion.getRelativeSensitivity().get() / 100.0,
 				1.0,
 				Zoomify.INSTANCE.getPreviousZoomDivisor()
