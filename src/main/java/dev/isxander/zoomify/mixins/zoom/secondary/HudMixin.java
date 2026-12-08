@@ -20,10 +20,19 @@ import org.spongepowered.asm.mixin.Mixin;
 /*@Mixin(net.minecraft.client.gui.Gui.class)
 *///?}
 public class HudMixin {
+	//? if >=26.4 {
+	/*@WrapMethod(method = "extractRenderState")
+	private void preventHudRender(GuiGraphicsExtractor graphics, Operation<Void> original) {
+		if (!Zoomify.INSTANCE.getSecondaryZooming() || !ZoomifySettings.Companion.getSecondaryHideHUDOnZoom().get()) {
+			original.call(graphics);
+		}
+	}
+	*///?} else {
 	@WrapMethod(method = "extractRenderState")
 	private void preventHudRender(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
 		if (!Zoomify.INSTANCE.getSecondaryZooming() || !ZoomifySettings.Companion.getSecondaryHideHUDOnZoom().get()) {
 			original.call(graphics, deltaTracker);
 		}
 	}
+	//?}
 }
