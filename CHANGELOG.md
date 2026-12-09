@@ -2,4 +2,4 @@
 
 ## Changes
 
-- Support Controlify 4.0
+- Update to 26.4 for Fabric and NeoForge

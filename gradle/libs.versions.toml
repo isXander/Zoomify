@@ -1,15 +1,15 @@
 [versions]
 fabric_loader = "0.20.1"
-fabric_language_kotlin = "1.14.2+kotlin.2.4.21"
+fabric_language_kotlin = "1.14.4+kotlin.2.5.0"
 
 modstitch_manifests = "0.1.5"
 modstitch_multiloader = "0.1.11"
 modstitch_modrepos = "0.1.2"
-fabric_loom = "1.19.4"
+fabric_loom = "1.19.7"
 neoforged_gradle = "7.1.39"
 spotless = "8.12.0"
 mod_publish_plugin = "2.2.1"
-kotlin_jvm = "2.4.21"
+kotlin_jvm = "2.5.0"
 
 [libraries]
 fabric_loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric_loader" }
