@@ -71,7 +71,21 @@ object Zoomify {
 		platform.onClientTickEnd(this::tick)
 	}
 
+	// A mapping keyed by a negative key code (saved as e.g. key.keyboard.-1) is not
+	// recognised as unbound by vanilla, and KeyMapping.setAll() crashes when it passes
+	// that code to InputConstants.isKeyDown(). Reset such mappings back to UNKNOWN.
+	private fun sanitizeInvalidKeys() {
+		val invalidKeyName = InputConstants.UNKNOWN.type.getOrCreate(-1).name
+		for (keyMapping in listOf(zoomKey, secondaryZoomKey, scrollZoomIn, scrollZoomOut)) {
+			if (keyMapping.saveString() == invalidKeyName) {
+				keyMapping.setKey(InputConstants.UNKNOWN)
+			}
+		}
+	}
+
 	private fun tick(minecraft: Minecraft) {
+		sanitizeInvalidKeys()
+
 		val prevZooming = zooming
 
 		when (ZoomifySettings.zoomKeyBehaviour.value) {
