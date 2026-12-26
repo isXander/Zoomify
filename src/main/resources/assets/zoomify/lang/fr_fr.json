@@ -3,6 +3,7 @@
   "yacl3.config.zoomify.category.controls": "Contrôles",
   "yacl3.config.zoomify.category.misc": "Divers",
   "zoomify.gui.preset.default": "Par défaut",
+  "zoomify.transition.linear": "Linéaire",
   "zoomify.zoom_key_behaviour.hold": "Maintenir",
   "zoomify.zoom_key_behaviour.toggle": "Basculer"
 }
